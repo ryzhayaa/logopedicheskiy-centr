@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Проект «Логопедический центр»</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Montserrat:wght@600;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0F1B2D; --panel:#16263E; --panel-2:#1B2E4A; --sunk:#0C1626;
+  --ink:#EEF1F5; --ink-2:#B8C2CF; --ink-3:#8794A6;
+  --line:rgba(152,161,172,.20); --gold-line:rgba(227,192,138,.30);
+  --gold:#E3C08A; --gold-2:#D9B870; --bronze:#B89A5A; --gold-soft:rgba(227,192,138,.10);
+  --crit:#F08A7E; --crit-soft:rgba(240,138,126,.13); --warn:#E8B65F; --warn-soft:rgba(232,182,95,.13); --good:#7FCBA4; --good-soft:rgba(127,203,164,.13);
+  --f-mark:'EB Garamond',Georgia,serif; --f-display:'Montserrat',system-ui,sans-serif; --f-body:'Manrope',system-ui,-apple-system,sans-serif; --f-mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--sunk)}
+h1,h2,h3{margin:0;text-wrap:balance}
+h1,h2{font-family:var(--f-display);font-weight:700;letter-spacing:-.01em}
+a{color:var(--gold)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(12,22,38,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--gold-line)}
+.bar-in,.subnav-in,.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.bar-in{display:flex;align-items:center;justify-content:space-between;gap:12px 16px;flex-wrap:wrap;padding-block:12px}
+.id{display:flex;align-items:center;gap:14px;min-width:0}
+.mark{font-family:var(--f-mark);font-weight:600;color:var(--gold);font-size:17px;letter-spacing:.32em;white-space:nowrap}
+.mark i{font-style:normal;color:var(--bronze);margin:0 .05em}
+.mark small{font-size:12.5px;letter-spacing:.42em;color:var(--ink-2);margin-left:.4em}
+.id .sep{width:1px;height:22px;background:var(--gold-line)}
+.co{font:600 14px var(--f-display);color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tabs{display:flex;gap:4px;background:var(--sunk);border:1px solid var(--line);border-radius:10px;padding:4px}
+.tabs button{font:600 13.5px var(--f-body);color:var(--ink-2);background:none;border:0;border-radius:7px;padding:7px 14px;cursor:pointer;white-space:nowrap}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected="true"]{background:var(--gold);color:#16263E}
+.subnav{border-top:1px solid var(--line)}
+.subnav-in{display:flex;gap:6px;overflow-x:auto;padding-block:8px;scrollbar-width:none}
+.subnav-in::-webkit-scrollbar{display:none}
+.subnav button{font:500 12.5px var(--f-mono);color:var(--ink-3);background:none;border:1px solid var(--line);border-radius:999px;padding:4px 12px;cursor:pointer;white-space:nowrap}
+.subnav button:hover,.subnav button.on{color:var(--gold);border-color:var(--gold-line);background:var(--gold-soft)}
+@media(max-width:640px){.bar-in{gap:10px}.tabs{width:100%}.tabs button{flex:1;padding:7px 6px}.id .sep{display:none}.id{width:100%;justify-content:space-between}}
+@media(max-width:380px){.mark{font-size:15px;letter-spacing:.24em}.mark small{display:none}}
+main section,main header.top,main .hero{scroll-margin-top:150px}
+main section{padding-block:48px;border-bottom:1px solid var(--line)}
+main section:last-of-type{border-bottom:0}
+.vc .hero{padding-block:52px 40px;border-bottom:1px solid var(--gold-line)}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-2);display:block;margin-bottom:12px}
+.vc .hero h1{font-size:clamp(26px,4vw,40px);line-height:1.12;max-width:22ch}
+.vc .lead{margin:14px 0 0;max-width:62ch;color:var(--ink-2);font-size:16.5px}
+.vc .factgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:30px}
+.vc .fact{background:var(--panel);padding:16px 18px;min-width:0}
+.vc .fact .k{font-family:var(--f-mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3)}
+.vc .fact .v{margin-top:6px;font:700 15.5px var(--f-display)}
+.vc .fact .v small{display:block;font:500 13px var(--f-body);color:var(--ink-2);margin-top:3px}
+.vc .sec-head{margin-bottom:26px;display:grid;gap:6px;max-width:70ch}
+.vc .sec-num{font-family:var(--f-mono);font-size:12px;color:var(--gold);font-weight:600}
+.vc .sec-head h2{font-size:clamp(22px,3vw,28px)}
+.vc .sec-head p{margin:0;color:var(--ink-2)}
+.vc .swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.vc .swatch{border-radius:12px;padding:18px 16px;min-height:120px;display:flex;flex-direction:column;justify-content:flex-end;border:1px solid var(--line)}
+.vc .swatch .role{font-family:var(--f-mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;opacity:.85}
+.vc .swatch .name{font-weight:700;font-size:14.5px;margin-top:5px}
+.vc .swatch .hex{font-family:var(--f-mono);font-size:12.5px;margin-top:3px;opacity:.85}
+.vc .cycle{display:grid;gap:12px}
+.vc .cycle-row{display:flex;gap:16px;align-items:flex-start;padding:16px 18px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.vc .cycle-row .tag{font-family:var(--f-mono);font-size:11px;font-weight:600;color:var(--gold);white-space:nowrap;padding-top:3px;min-width:60px}
+.vc .cycle-row p{margin:0;font-size:15px;min-width:0}
+.vc .tone-banner{background:var(--gold-soft);border:1px solid var(--gold-line);border-radius:10px;padding:13px 16px;font-size:14px;color:var(--ink-2)}
+.vc .tone-banner b{color:var(--ink)}
+.vc .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px;margin-top:18px}
+.vc .card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.vc .card-top>div{min-width:0}
+.vc .num{font-family:var(--f-mono);font-size:11px;color:var(--ink-3);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.vc .card h3{font:700 20px/1.3 var(--f-display);max-width:46ch;margin-top:6px}
+.vc .purpose{font-family:var(--f-mono);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--gold);background:var(--gold-soft);border:1px solid var(--gold-line);border-radius:999px;padding:5px 11px;white-space:nowrap}
+.vc .intro{margin-top:16px;font-size:15px;padding:14px 16px;background:var(--sunk);border-radius:10px;border-left:3px solid var(--gold)}
+.vc .intro .lbl,.vc .thesis-lbl,.vc .seo-box .lbl,.vc .cover-box .lbl{display:block;font-family:var(--f-mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;font-weight:600;margin-bottom:8px}
+.vc .intro .lbl{color:var(--gold)}
+.vc .thesis-lbl{color:var(--ink-3);margin-top:18px}
+.vc .thesis{margin:0;padding:0;list-style:none;display:grid;gap:9px}
+.vc .thesis li{position:relative;padding-left:20px;font-size:15px}
+.vc .thesis li::before{content:"";position:absolute;left:2px;top:.65em;width:8px;height:1px;background:var(--gold)}
+.vc .src{display:inline-block;margin-left:8px;font-family:var(--f-mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-3);border:1px solid var(--line);border-radius:4px;padding:1px 6px;vertical-align:1px;white-space:nowrap}
+.vc .seo-box{margin-top:18px;padding:14px 16px;background:var(--sunk);border:1px solid var(--line);border-radius:10px}
+.vc .seo-box .lbl{color:var(--ink-3)}
+.vc .meta-row{display:grid;margin-bottom:8px;font-size:14px;color:var(--ink-2)}
+.vc .meta-row b{color:var(--gold-2);font-weight:600;font-size:12px}
+.vc .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.vc .chip-kw{font-family:var(--f-mono);font-size:11.5px;background:var(--panel-2);border:1px solid var(--line);border-radius:6px;padding:4px 9px;color:var(--ink-2)}
+.vc .cta-line{margin:14px 0 0;font-size:14px;color:var(--ink-2)}
+.vc .cta-line b{color:var(--ink)}
+.vc .cover-box{margin-top:16px;padding:16px 18px;border-radius:10px;border:1px dashed var(--gold-line)}
+.vc .cover-box .lbl{color:var(--gold)}
+.vc .thesis-cover{font:700 17px var(--f-display);margin-bottom:8px}
+.vc .cover-box p{margin:0 0 6px;font-size:14px;color:var(--ink-2)}
+.vc .cover-box p:last-child{margin-bottom:0}
+.vc .story-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:18px}
+.vc .story-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px 24px;min-width:0;display:flex;flex-direction:column;gap:14px}
+.vc .story-top{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
+.vc .story-thesis{font:700 18px/1.25 var(--f-display);min-width:0}
+.vc .slide-no{font-family:var(--f-mono);font-size:11px;color:var(--ink-3);white-space:nowrap;padding-top:3px}
+.vc .facts-line{display:flex;flex-wrap:wrap;gap:8px}
+.vc .fact-pill{font-family:var(--f-mono);font-size:12px;background:var(--sunk);border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+.vc .design-note{margin-top:auto;padding:12px 14px;background:var(--sunk);border-radius:9px;font-size:14px;color:var(--ink-2)}
+.vc .design-note b{color:var(--gold-2);font-weight:600}
+.vc details.stage{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin-top:14px;overflow:hidden}
+.vc details.stage[open]{border-color:var(--gold-line)}
+.vc details.stage summary{cursor:pointer;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;font:700 15.5px var(--f-display)}
+.vc details.stage summary::-webkit-details-marker{display:none}
+.vc .badge{font-family:var(--f-mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;padding:4px 10px;border-radius:999px;font-weight:600;white-space:nowrap;background:var(--gold-soft);color:var(--gold);border:1px solid var(--gold-line)}
+.vc .stage-body{padding:4px 20px 20px;display:grid;border-left:1px solid var(--gold-line);margin-left:28px}
+.vc .stage-item{font-size:14px;color:var(--ink-2);display:flex;gap:12px;padding:8px 0}
+.vc .stage-item .fmt{font-family:var(--f-mono);font-size:10.5px;color:var(--gold);font-weight:600;white-space:nowrap;padding-top:2px;min-width:78px}
+.vc .stage-item .txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.vc .stage-item .txt b{color:var(--ink);font-weight:600}
+@media(max-width:640px){.vc .card{padding:20px 18px}.vc .story-grid{grid-template-columns:1fr}.vc .cycle-row{flex-direction:column;gap:6px}.vc .stage-body{margin-left:12px}.vc .stage-item{flex-direction:column;gap:2px}}
+.va header.top{padding-block:52px 40px;border-bottom:1px solid var(--gold-line)}
+.va header.top h1{font-size:clamp(26px,4vw,40px);line-height:1.15;max-width:24ch}
+.va header.top p{max-width:66ch;color:var(--ink-2);margin:14px 0 0}
+.va .sh{display:grid;gap:8px;margin-bottom:24px;max-width:72ch}
+.va .sh h2{font-size:clamp(20px,2.6vw,26px);line-height:1.25}
+.va .sh p{margin:0;color:var(--ink-2)}
+.va h3{font:700 17px var(--f-display);margin:30px 0 12px}
+.va .num{font-variant-numeric:tabular-nums}
+.va .verdicts{display:grid;gap:10px}
+.va .v{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.va .v p{margin:0;min-width:0;color:var(--ink-2)}
+.va .v p b{display:block;margin-bottom:2px;color:var(--ink)}
+@media(max-width:520px){.va .v{grid-template-columns:1fr;gap:8px}.va .v .pill{justify-self:start}}
+.va .pill{font-family:var(--f-mono);font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:4px 9px;border-radius:999px;white-space:nowrap}
+.va .pill.crit{color:var(--crit);background:var(--crit-soft)} .va .pill.warn{color:var(--warn);background:var(--warn-soft)} .va .pill.good{color:var(--good);background:var(--good-soft)} .va .pill.info{color:var(--ink-2);background:var(--line)}
+.va .tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.va table{border-collapse:collapse;width:100%;font-size:14.5px}
+.va th,.va td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.va th{font:600 11.5px var(--f-mono);color:var(--ink-3);text-transform:uppercase;letter-spacing:.05em;background:var(--sunk);white-space:nowrap}
+.va tr:last-child td{border-bottom:0}
+.va td.r,.va th.r{text-align:right}
+.va td.me{background:var(--gold-soft);color:var(--gold);font-weight:600}
+.va td .sub{font-size:13px;color:var(--ink-3)}
+.va .barcell{display:flex;align-items:center;gap:10px;min-width:150px}
+.va .barcell i{display:block;height:8px;border-radius:0 4px 4px 0;background:var(--gold);min-width:2px}
+.va .barcell span{font-variant-numeric:tabular-nums;min-width:52px;text-align:right}
+.va .chart{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 16px 10px;min-width:0}
+.va .chart h3{margin:0 0 2px;font-size:15px}
+.va .chart .cs{font-size:13px;color:var(--ink-3);margin-bottom:8px}
+.va .chart svg{display:block;width:100%;height:auto}
+.va .chart svg text{fill:var(--ink-3);font-family:var(--f-mono);font-size:11px}
+.va .chart svg .val{fill:var(--ink);font-size:10px}
+.va .chart .grid{stroke:var(--line);stroke-width:1}
+.va .chart .col{fill:var(--gold)}
+.va .chart .col.pk{fill:var(--gold-2)}
+.va .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+@media(max-width:400px){.va .two{grid-template-columns:1fr}}
+.va .note{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;min-width:0}
+.va .note h3{margin:0 0 8px;font-size:15.5px}
+.va .note ul{margin:0;padding-left:18px;display:grid;gap:6px;color:var(--ink-2)}
+.va .note li b{color:var(--ink)}
+.va .small{font-size:14px;color:var(--ink-2);max-width:78ch}
+.va .srcs{display:grid;gap:6px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="bar">
+  <div class="bar-in">
+    <div class="id"><span class="mark">LEGACY<small>GROUP</small></span><span class="sep"></span><span class="co">Логопедический центр</span></div>
+    <div class="tabs" role="tablist" aria-label="Разделы проекта">
+      <button type="button" role="tab" data-go="analytics">Аналитика</button>
+      <button type="button" role="tab" data-go="content">Контент-план</button>
+    </div>
+  </div>
+  <div class="subnav"><div class="subnav-in" id="subnav"></div></div>
+</div>
+<main>
+<div class="view va" id="v-analytics" data-view="analytics" hidden><div class="wrap">
+<header class="top" id="a-top">
+  <span class="eyebrow">Екатеринбург · логопед · ул. Чайковского, 80/1 · замер 02.12.2026</span>
+  <h1>Где «Логопедический центр» не видно на Картах и что с этим делать</h1>
+  <p>Карточка «Логопедического центра» на Яндекс Картах: позиции по 10 целевым запросам у ул. Чайковского, 80/1, соседи по выдаче и спрос по Вордстату в Екатеринбурге.</p>
+</header>
+
+<section id="a-summary">
+  <div class="sh"><h2>Коротко</h2></div>
+  <div class="verdicts">
+    <div class="v"><span class="pill good">видно</span><p><b>Первое место по 5 запросам из 10</b>«логопед», «детский логопед», «логопед дефектолог», «логопедический центр», «логопед для взрослых». По «логопедическому массажу» — второе место после «Детства».</p></div>
+    <div class="v"><span class="pill crit">нет в выдаче</span><p><b>«Запуск речи» и «постановка звуков» — карточки нет</b>Обе услуги есть в прайсе центра, но по «запуску речи» первым стоит «Логопедический кабинет по запуску и развитию речи» — фраза в его названии. По «постановке звуков» выдача — «Яркие дети», «Отличник», «Знайка».</p></div>
+    <div class="v"><span class="pill crit">нет в выдаче</span><p><b>«Автоматизация звуков» и «подготовка к школе» — карточки нет</b>«Автоматизация звуков» — 2 092 запроса в месяц, логопедов в выдаче по нему нет совсем. «Подготовка к школе» — 3 145, первым стоит «Инжинириум» в этом же доме.</p></div>
+    <div class="v"><span class="pill info">спрос</span><p><b>Пик — сентябрь, ровно год к году</b>«логопед»: сентябрь 2026 — 18 164 запроса, максимум за два года. Октябрь 2026 к октябрю 2025: −1%.</p></div>
+  </div>
+</section>
+
+<section id="a-maps">
+  <div class="sh"><h2>Позиции на Яндекс Картах</h2><p>Карта у ул. Чайковского, 80/1, масштаб около 2 км, место в списке слева. Замер 02.12.2026.</p></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Запрос</th><th class="r">Центр</th><th>Первая пятёрка</th></tr></thead>
+    <tbody>
+      <tr><td>логопед</td><td class="r me">1</td><td>Логопедический центр, Детство, Логопедический центр Светланы Ледневой, Гулливер, Порт</td></tr>
+      <tr><td>детский логопед</td><td class="r me">1</td><td>Логопедический центр, Детство, Порт, Гулливер, Детский логопед</td></tr>
+      <tr><td>логопед дефектолог</td><td class="r me">1</td><td>Логопедический центр, Детство, Гулливер, Логопедический кабинет по запуску и развитию речи, Леднева</td></tr>
+      <tr><td>логопедический центр</td><td class="r me">1</td><td>Логопедический центр, Детство, Свет, Логопедический кабинет по запуску и развитию речи</td></tr>
+      <tr><td>логопед для взрослых</td><td class="r me">1</td><td>Логопедический центр, Детство, Леднева, Свет, Центр развития Ирины Поддубной</td></tr>
+      <tr><td>логопедический массаж</td><td class="r me">2</td><td>Детство, Логопедический центр, СМТ клиника, Логопедический кабинет по запуску и развитию речи, Мира</td></tr>
+      <tr><td>запуск речи</td><td class="r">нет</td><td>Логопедический кабинет по запуску и развитию речи, Детство, Леднева, Свет, Ла-ла-виль</td></tr>
+      <tr><td>постановка звуков</td><td class="r">нет</td><td>Яркие дети, Отличник, Знайка</td></tr>
+      <tr><td>автоматизация звуков</td><td class="r">нет</td><td>логопедов в выдаче нет: 1-й Советник, Автоматизация, Dnk</td></tr>
+      <tr><td>подготовка к школе</td><td class="r">нет</td><td>Инжинириум МГТУ им. Баумана, Школа знаний Лавровой, New School, Яркие дети, Академия Панды</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Соседи по выдаче</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Карточка</th><th class="r">Рейтинг</th><th class="r">Оценки</th><th class="r">В пятёрке, из 10</th></tr></thead>
+    <tbody>
+      <tr><td><b>Логопедический центр</b> <span class="sub">Чайковского, 80/1</span></td><td class="r num me">5,0</td><td class="r num me">64</td><td class="r num me">6</td></tr>
+      <tr><td>Детство <span class="sub">Родонитовая, 2/2</span></td><td class="r num">5,0</td><td class="r num">122</td><td class="r num">7</td></tr>
+      <tr><td>Логопедический центр Светланы Ледневой <span class="sub">Шейнкмана, 128</span></td><td class="r num">5,0</td><td class="r num">92</td><td class="r num">4</td></tr>
+      <tr><td>Логопедический кабинет по запуску и развитию речи <span class="sub">Мичурина, 239</span></td><td class="r num">4,4</td><td class="r num">8</td><td class="r num">4</td></tr>
+      <tr><td>Логопедический центр Свет <span class="sub">Фурманова, 123</span></td><td class="r num">4,6</td><td class="r num">22</td><td class="r num">3</td></tr>
+      <tr><td>Гулливер <span class="sub">Московская, 70</span></td><td class="r num">5,0</td><td class="r num">89</td><td class="r num">3</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small" style="margin-top:12px">«Детство» попадает в пятёрку чаще всех: у него вдвое больше оценок — 122 против 64. Кабинет с 8 оценками стоит первым по «запуску речи» за счёт названия. На карточке центра 13 новостей и 10 разделов сторис, но ни одна публикация не посвящена отдельно запуску речи, постановке или автоматизации звуков.</p>
+</section>
+
+<section id="a-demand">
+  <div class="sh"><h2>Спрос</h2><p>Вордстат, Екатеринбург, все устройства.</p></div>
+  <div class="chart" data-chart="d"><h3>«логопед», декабрь 2024 — октябрь 2026</h3><div class="cs">запросов в месяц · октябрь 2026 к октябрю 2025: −1%</div></div>
+
+  <h3>Целевые запросы</h3>
+  <div class="tbl"><table><thead><tr><th>Запрос</th><th>Тип</th><th>Запросов в месяц</th></tr></thead><tbody id="t-d"></tbody></table></div>
+  <p class="small" style="margin-top:10px">За 25.10–23.11.2026.</p>
+
+  <div class="two" style="margin-top:20px">
+    <div class="note"><h3>Выводы по спросу</h3><ul>
+      <li><b>Сезон — сентябрь–ноябрь</b>: в сентябре 2026 «логопед» — 18 164, в июле — 9 048.</li>
+      <li><b>«Автоматизация звуков», «постановка звуков» и «запуск речи» — больше 1 000 каждый</b>, а карточки по ним нет.</li>
+      <li><b>Ищут с городом и «для ребёнка»</b>: «логопед екатеринбург» — 1 870, «логопед для ребенка» — 1 048.</li>
+      <li><b>Бренд не ищут</b>: «логопедический центр на чайковского» — 0.</li>
+    </ul></div>
+    <div class="note"><h3>Что это значит для текстов</h3><ul>
+      <li>Отдельные темы под «запуск речи», «постановку» и «автоматизацию звуков» — с этими словами в заголовке и первом абзаце.</li>
+      <li>В каждом тексте — «логопед», «Екатеринбург» и «ул. Чайковского».</li>
+      <li>Логопедический массаж — второе место после «Детства», тема добирает до первого.</li>
+    </ul></div>
+  </div>
+  <h3>Источники</h3>
+  <div class="srcs">
+    <a href="https://yandex.ru/maps/org/logopedicheskiy_tsentr/10982120586/" target="_blank" rel="noopener">«Логопедический центр» — Яндекс Карты</a>
+    <a href="https://2gis.ru/ekaterinburg/firm/70000001080422498" target="_blank" rel="noopener">«Логопедический центр» — 2ГИС</a>
+    <a href="https://wordstat.yandex.ru/" target="_blank" rel="noopener">Яндекс Вордстат</a>
+  </div>
+</section>
+</div></div>
+
+<div class="view vc" id="v-content" data-view="content" hidden><div class="wrap">
+<section class="hero" id="c-company">
+  <span class="eyebrow">Логопед · Екатеринбург · ул. Чайковского, 80/1</span>
+  <h1>«Логопедический центр» — ТЗ на контент, этап 1</h1>
+  <p class="lead">4 новости с обложкой и 4 сторис в формате презентации, один слайд. Публикация — карточка компании «Логопедический центр» на Яндекс Картах и в 2ГИС.</p>
+  <div class="factgrid">
+    <div class="fact"><div class="k">Компания</div><div class="v">Логопедический центр <small>на Чайковского</small></div></div>
+    <div class="fact"><div class="k">Адрес</div><div class="v">ул. Чайковского, 80/1 <small>помещение 2, 1 этаж</small></div></div>
+    <div class="fact"><div class="k">Режим работы</div><div class="v">Пн–Сб 9:00–21:00 <small>Вс — выходной</small></div></div>
+    <div class="fact"><div class="k">Направления</div><div class="v">Логопед, дефектолог <small>индивидуальные и групповые занятия</small></div></div>
+    <div class="fact"><div class="k">Группы</div><div class="v">Мини-группы <small>до 6 человек</small></div></div>
+    <div class="fact"><div class="k">Оплата</div><div class="v">Карта, наличные <small>перевод, QR-код</small></div></div>
+  </div>
+</section>
+
+<section id="c-brandbook">
+  <div class="sec-head">
+    <span class="sec-num">01 · Мини-брендбук</span>
+    <h2>Фирменный стиль центра</h2>
+    <p>Цвета сняты с логотипа на карточке Яндекс Карт: розовый фон, голубая плашка, коричневая надпись.</p>
+  </div>
+  <div class="swatches">
+    <div class="swatch" style="background:#F5CAD1;color:#5A3A1A;border-color:#F5CAD1"><div class="role">Основной</div><div class="name">Розовый</div><div class="hex">#F5CAD1</div></div>
+    <div class="swatch" style="background:#F7DCE1;color:#5A3A1A;border-color:#F7DCE1"><div class="role">Фон</div><div class="name">Розовый светлый</div><div class="hex">#F7DCE1</div></div>
+    <div class="swatch" style="background:#94D3F2;color:#1E3A4A;border-color:#94D3F2"><div class="role">Акцент</div><div class="name">Голубой</div><div class="hex">#94D3F2</div></div>
+    <div class="swatch" style="background:#8C5D29;color:#FFFFFF;border-color:#8C5D29"><div class="role">Текст</div><div class="name">Коричневый</div><div class="hex">#8C5D29</div></div>
+  </div>
+</section>
+
+<section id="c-cycle">
+  <div class="sec-head">
+    <span class="sec-num">02 · Логика цикла</span>
+    <h2>Последовательность тем этапа 1</h2>
+    <p>Карточка первая по «логопеду», «детскому логопеду» и «занятиям с логопедом», но её нет по «запуску речи» (1 017 запросов в месяц), «постановке звуков» (1 182) и «автоматизации звуков» (2 092). По «логопедическому массажу» она вторая. Темы закрывают эти запросы и не повторяют уже опубликованные на карточке новости и сторис.</p>
+  </div>
+  <div class="cycle">
+    <div class="cycle-row"><div class="tag">Тема 1</div><p>Запуск речи для малышей 1–4 лет.</p></div>
+    <div class="cycle-row"><div class="tag">Тема 2</div><p>Постановка звуков у детей от 3 лет.</p></div>
+    <div class="cycle-row"><div class="tag">Тема 3</div><p>Автоматизация звуков — следующий этап после постановки.</p></div>
+    <div class="cycle-row"><div class="tag">Тема 4</div><p>Логопедический массаж: формат и специалист.</p></div>
+  </div>
+</section>
+
+<section id="c-news">
+  <div class="sec-head">
+    <span class="sec-num">03 · Новости</span>
+    <h2>Темы для новостных публикаций</h2>
+    <p>4 темы с обложкой. Публикация — карточка компании «Логопедический центр» на Яндекс Картах и 2ГИС.</p>
+  </div>
+  <div class="tone-banner"><b>Тон текстов:</b> обращение на «вы», тепло, от лица центра. Вступление задаёт голос, дальше факты по теме — дословно по источнику у тезиса. В тексте нет телефона и e-mail, превосходных степеней, обещаний результата и упоминаний конкурентов. Объём — до 3 000 знаков с пробелами.</div>
+
+  <div class="card">
+    <div class="card-top"><div><span class="num">Новость 1</span><h3>Запуск речи у малышей 1–4 лет: занятия с логопедом в Екатеринбурге</h3></div><span class="purpose">Запуск речи</span></div>
+    <div class="intro"><span class="lbl">Вступление (тон и голос)</span>Мы ждём малышей от 1 года до 4 лет на занятия «Запуск речи» в нашем центре на ул. Чайковского.</div>
+    <span class="thesis-lbl">Тезисы</span>
+    <ul class="thesis">
+      <li>«Запуск речи» — для малышей от 1 до 4 лет.<span class="src">прайс карточки</span></li>
+      <li>Продолжительность занятия — 35 минут.<span class="src">прайс карточки</span></li>
+      <li>Комплекс «Запуск речи» — до 12:00.<span class="src">сторис 2ГИС</span></li>
+      <li>Логопед-дефектолог Чижевская Ирина Александровна: квалификация «учитель-логопед», повышение квалификации — запуск речи и звукопроизношение.<span class="src">сторис «Наши специалисты»</span></li>
+      <li>Подробную информацию и стоимость уточняйте у администратора.<span class="src">прайс карточки</span></li>
+    </ul>
+    <div class="seo-box"><span class="lbl">SEO-блок</span>
+      <div class="meta-row"><span><b>H1 · </b>Запуск речи у детей 1–4 лет — Логопедический центр на Чайковского</span></div>
+      <div class="meta-row"><span><b>Title · </b>Запуск речи у детей в Екатеринбурге: занятия с логопедом для малышей 1–4 лет | Логопедический центр</span></div>
+      <div class="meta-row"><span><b>Description · </b>Занятия «Запуск речи» для малышей от 1 до 4 лет, 35 минут. Логопедический центр в Екатеринбурге, ул. Чайковского, 80/1.</span></div>
+      <div class="chips"><span class="chip-kw">запуск речи</span><span class="chip-kw">запуск речи у детей</span><span class="chip-kw">логопед для ребенка</span><span class="chip-kw">детский логопед</span><span class="chip-kw">логопед екатеринбург</span></div>
+    </div>
+    <p class="cta-line"><b>CTA:</b> запишите малыша на «Запуск речи» у администратора центра.</p>
+    <div class="cover-box"><span class="lbl">ТЗ на обложку</span>
+      <div class="thesis-cover">«Запуск речи · 1–4 года»</div>
+      <p>Композиция: фото малыша на занятии в кабинете центра; тезис крупно на розовой плашке в нижней трети, строка «ул. Чайковского, 80/1». Текст не больше 20% площади.</p>
+      <p>Цвета: плашка — розовый #F5CAD1, тезис — коричневый #8C5D29, акцент «1–4 года» — на голубой плашке #94D3F2.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top"><div><span class="num">Новость 2</span><h3>Постановка звуков у детей от 3 лет — логопед на Чайковского</h3></div><span class="purpose">Постановка</span></div>
+    <div class="intro"><span class="lbl">Вступление (тон и голос)</span>Мы ставим звуки в речи ребёнка на индивидуальных занятиях — ждём детей от 3 лет.</div>
+    <span class="thesis-lbl">Тезисы</span>
+    <ul class="thesis">
+      <li>Постановка и автоматизация звуков в речи ребёнка — для детей от 3 лет.<span class="src">прайс карточки</span></li>
+      <li>Продолжительность занятия — 35 минут.<span class="src">прайс карточки</span></li>
+      <li>Индивидуальное логопедическое занятие — для детей от 3 лет, 45 минут.<span class="src">прайс карточки</span></li>
+      <li>Чижевская Ирина Александровна — повышение квалификации: запуск речи и звукопроизношение.<span class="src">сторис «Наши специалисты»</span></li>
+    </ul>
+    <div class="seo-box"><span class="lbl">SEO-блок</span>
+      <div class="meta-row"><span><b>H1 · </b>Постановка звуков у детей — Логопедический центр в Екатеринбурге</span></div>
+      <div class="meta-row"><span><b>Title · </b>Постановка звуков у ребёнка с 3 лет, Екатеринбург | Логопедический центр на Чайковского</span></div>
+      <div class="meta-row"><span><b>Description · </b>Индивидуальные занятия с логопедом: постановка звуков для детей от 3 лет, 35 минут. Екатеринбург, ул. Чайковского, 80/1.</span></div>
+      <div class="chips"><span class="chip-kw">постановка звуков</span><span class="chip-kw">постановка звука р</span><span class="chip-kw">занятия с логопедом</span><span class="chip-kw">логопед 3 года</span><span class="chip-kw">логопед екатеринбург</span></div>
+    </div>
+    <p class="cta-line"><b>CTA:</b> запишитесь на индивидуальное занятие у администратора центра.</p>
+    <div class="cover-box"><span class="lbl">ТЗ на обложку</span>
+      <div class="thesis-cover">«Ставим звуки с 3 лет»</div>
+      <p>Композиция: логопед и ребёнок за столом на занятии; тезис на светло-розовой плашке, строка «индивидуальные занятия».</p>
+      <p>Цвета: плашка — розовый светлый #F7DCE1, тезис — коричневый #8C5D29, строка — на голубой плашке #94D3F2.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top"><div><span class="num">Новость 3</span><h3>Автоматизация звуков: как поставленный звук переходит в речь ребёнка</h3></div><span class="purpose">Автоматизация</span></div>
+    <div class="intro"><span class="lbl">Вступление (тон и голос)</span>Звук поставлен — дальше мы работаем над тем, чтобы ребёнок пользовался им в обычной речи.</div>
+    <span class="thesis-lbl">Тезисы</span>
+    <ul class="thesis">
+      <li>Услуга центра — «Постановка и автоматизация звуков в речи ребёнка», для детей от 3 лет, 35 минут.<span class="src">прайс карточки</span></li>
+      <li>Ориентир для родителей между встречами: использует ли ребёнок отработанный звук в разговоре.<span class="src">новость карточки 11.11</span></li>
+      <li>Что повторять дома — по рекомендации специалиста.<span class="src">новость карточки 11.11</span></li>
+      <li>Подробную информацию и стоимость уточняйте у администратора.<span class="src">прайс карточки</span></li>
+    </ul>
+    <div class="seo-box"><span class="lbl">SEO-блок</span>
+      <div class="meta-row"><span><b>H1 · </b>Автоматизация звуков у детей — Логопедический центр на Чайковского</span></div>
+      <div class="meta-row"><span><b>Title · </b>Автоматизация звуков у ребёнка с логопедом, Екатеринбург | Логопедический центр</span></div>
+      <div class="meta-row"><span><b>Description · </b>Постановка и автоматизация звуков в речи ребёнка от 3 лет: индивидуальные занятия по 35 минут. Екатеринбург, ул. Чайковского, 80/1.</span></div>
+      <div class="chips"><span class="chip-kw">автоматизация звуков</span><span class="chip-kw">постановка звуков</span><span class="chip-kw">занятия с логопедом</span><span class="chip-kw">логопед для ребенка</span><span class="chip-kw">логопед екатеринбург</span></div>
+    </div>
+    <p class="cta-line"><b>CTA:</b> запишитесь на занятие у администратора центра.</p>
+    <div class="cover-box"><span class="lbl">ТЗ на обложку</span>
+      <div class="thesis-cover">«Звук поставлен — вводим в речь»</div>
+      <p>Композиция: ребёнок с логопедом за игрой с карточками; тезис на розовой плашке, строка «автоматизация звуков».</p>
+      <p>Цвета: плашка — розовый #F5CAD1, тезис — коричневый #8C5D29, строка — голубой акцент #94D3F2.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top"><div><span class="num">Новость 4</span><h3>Логопедический массаж в Екатеринбурге: 20 минут с логопедом-дефектологом</h3></div><span class="purpose">Логомассаж</span></div>
+    <div class="intro"><span class="lbl">Вступление (тон и голос)</span>В нашем центре логопедический массаж проводит специалист с повышением квалификации по логопедическому и зондовому массажу.</div>
+    <span class="thesis-lbl">Тезисы</span>
+    <ul class="thesis">
+      <li>Логопедический массаж — одна из логопедических техник прямого воздействия на мышцы языка с целью улучшения состояния мышечного тонуса и активизации речи.<span class="src">прайс 2ГИС</span></li>
+      <li>Продолжительность — 20 минут.<span class="src">прайс карточки</span></li>
+      <li>Савельева Софья Андреевна, логопед-дефектолог: УрГПУ, логопедия; повышение квалификации — логопедический и зондовый массаж.<span class="src">сторис «Наши специалисты»</span></li>
+      <li>Точную стоимость рассчитает администратор с учётом выбранного формата, действующих акций и абонементной оплаты.<span class="src">прайс карточки</span></li>
+    </ul>
+    <div class="seo-box"><span class="lbl">SEO-блок</span>
+      <div class="meta-row"><span><b>H1 · </b>Логопедический массаж — Логопедический центр на Чайковского</span></div>
+      <div class="meta-row"><span><b>Title · </b>Логопедический массаж для детей в Екатеринбурге, 20 минут | Логопедический центр</span></div>
+      <div class="meta-row"><span><b>Description · </b>Логопедический массаж проводит логопед-дефектолог с повышением квалификации по логопедическому и зондовому массажу. Екатеринбург, ул. Чайковского, 80/1.</span></div>
+      <div class="chips"><span class="chip-kw">логопедический массаж</span><span class="chip-kw">логопед дефектолог</span><span class="chip-kw">детский логопед</span><span class="chip-kw">логопед екатеринбург</span></div>
+    </div>
+    <p class="cta-line"><b>CTA:</b> уточните стоимость и запишитесь у администратора центра.</p>
+    <div class="cover-box"><span class="lbl">ТЗ на обложку</span>
+      <div class="thesis-cover">«Логопедический массаж · 20 минут»</div>
+      <p>Композиция: специалист центра в фирменной розовой форме; тезис на светло-розовой плашке, строка «ул. Чайковского, 80/1».</p>
+      <p>Цвета: плашка — розовый светлый #F7DCE1, тезис — коричневый #8C5D29, строка — голубой акцент #94D3F2.</p>
+    </div>
+  </div>
+</section>
+
+<section id="c-stories">
+  <div class="sec-head">
+    <span class="sec-num">04 · Сторис</span>
+    <h2>Темы для сторис</h2>
+    <p>4 темы, формат презентации. Один слайд — тезис, факты, призыв и заметка по дизайну. Публикация — карточка компании на Яндекс Картах и 2ГИС, вместе с парной новостью.</p>
+  </div>
+  <div class="story-grid">
+    <div class="story-card"><div class="story-top"><div class="story-thesis">Запуск речи</div><span class="slide-no">Сторис 1</span></div>
+      <div class="facts-line"><span class="fact-pill">1–4 года</span><span class="fact-pill">35 минут</span><span class="fact-pill">До 12:00</span></div>
+      <div class="design-note"><b>Дизайн слайда:</b> фон розовый #F5CAD1, тезис коричневым #8C5D29, факты на голубых плашках #94D3F2, призыв «Запишитесь у администратора» нижней строкой.</div></div>
+    <div class="story-card"><div class="story-top"><div class="story-thesis">Ставим звуки с 3 лет</div><span class="slide-no">Сторис 2</span></div>
+      <div class="facts-line"><span class="fact-pill">От 3 лет</span><span class="fact-pill">Индивидуально</span><span class="fact-pill">35 минут</span></div>
+      <div class="design-note"><b>Дизайн слайда:</b> фон розовый светлый #F7DCE1, тезис коричневым #8C5D29, три факта столбиком с голубыми #94D3F2 маркерами.</div></div>
+    <div class="story-card"><div class="story-top"><div class="story-thesis">Автоматизация звуков</div><span class="slide-no">Сторис 3</span></div>
+      <div class="facts-line"><span class="fact-pill">Постановка</span><span class="fact-pill">Автоматизация</span><span class="fact-pill">От 3 лет</span></div>
+      <div class="design-note"><b>Дизайн слайда:</b> фон голубой #94D3F2, тезис коричневым #8C5D29 на светло-розовой плашке #F7DCE1, стрелка «постановка → автоматизация».</div></div>
+    <div class="story-card"><div class="story-top"><div class="story-thesis">Логопедический массаж</div><span class="slide-no">Сторис 4</span></div>
+      <div class="facts-line"><span class="fact-pill">20 минут</span><span class="fact-pill">Логопед-дефектолог</span><span class="fact-pill">Стоимость — у администратора</span></div>
+      <div class="design-note"><b>Дизайн слайда:</b> фон розовый #F5CAD1, тезис коричневым #8C5D29, факты на голубых плашках #94D3F2.</div></div>
+  </div>
+</section>
+
+<section id="c-map">
+  <div class="sec-head"><span class="sec-num">05 · Карта тем</span><h2>Дорожная карта этапа</h2></div>
+  <details class="stage" open>
+    <summary>Этап 1 — запуск речи, постановка и автоматизация звуков, логомассаж <span class="badge">Актуальный</span></summary>
+    <div class="stage-body">
+      <div class="stage-item"><span class="fmt">Новость 1</span><span class="txt"><b>Запуск речи у малышей 1–4 лет</b>возраст, длительность, специалист</span></div>
+      <div class="stage-item"><span class="fmt">Сторис 1</span><span class="txt"><b>Запуск речи</b>ключевые факты</span></div>
+      <div class="stage-item"><span class="fmt">Новость 2</span><span class="txt"><b>Постановка звуков у детей от 3 лет</b>индивидуальные занятия</span></div>
+      <div class="stage-item"><span class="fmt">Сторис 2</span><span class="txt"><b>Ставим звуки с 3 лет</b>формат</span></div>
+      <div class="stage-item"><span class="fmt">Новость 3</span><span class="txt"><b>Автоматизация звуков</b>звук в обычной речи</span></div>
+      <div class="stage-item"><span class="fmt">Сторис 3</span><span class="txt"><b>Автоматизация звуков</b>этапы</span></div>
+      <div class="stage-item"><span class="fmt">Новость 4</span><span class="txt"><b>Логопедический массаж</b>формат и специалист</span></div>
+      <div class="stage-item"><span class="fmt">Сторис 4</span><span class="txt"><b>Логопедический массаж</b>ключевые факты</span></div>
+    </div>
+  </details>
+</section>
+
+</div></div>
+</main>
+<script>
+const M=['дек 24','янв 25','фев 25','мар 25','апр 25','май 25','июн 25','июл 25','авг 25','сен 25','окт 25','ноя 25','дек 25','янв 26','фев 26','мар 26','апр 26','май 26','июн 26','июл 26','авг 26','сен 26','окт 26'];
+const D=[9516,11561,11788,12532,11315,10898,10296,10341,11313,16433,15807,16105,9728,10291,10365,11910,11799,10929,10253,9048,11466,18164,15634];
+const fmt=n=>n.toLocaleString('ru-RU');
+function nice(v){const p=Math.pow(10,Math.floor(Math.log10(v)));return [1,2,2.5,5,10].find(k=>k*p>=v)*p}
+document.querySelectorAll('[data-chart]').forEach(box=>{
+  const d=D,W=760,H=230,L=48,R=8,T=18,B=24,mx=nice(Math.max(...d)*1.1);
+  const bw=(W-L-R)/d.length,y=v=>T+(H-T-B)*(1-v/mx),pk=d.indexOf(Math.max(...d));
+  let g='';for(let i=0;i<=4;i++){const v=mx*i/4,yy=y(v);g+=`<line class="grid" x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}"/><text x="${L-6}" y="${yy+4}" text-anchor="end">${fmt(v)}</text>`}
+  d.forEach((v,i)=>{const x=L+i*bw+bw*.16,w=bw*.68;g+=`<rect class="col${i===pk?' pk':''}" x="${x}" y="${y(v)}" width="${w}" height="${y(0)-y(v)}" rx="2"/>`+(i%2===0||i===pk?`<text class="val" x="${x+w/2}" y="${y(v)-5}" text-anchor="middle">${(v/1000).toFixed(1).replace('.',',')}</text><text x="${x+w/2}" y="${H-6}" text-anchor="middle">${M[i]}</text>`:'')});
+  box.insertAdjacentHTML('beforeend',`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${box.querySelector('h3').textContent}">${g}</svg>`);
+});
+const rows=[['логопед','коммерческое',17827],['подготовка к школе','коммерческое',3145],['автоматизация звуков','коммерческое',2092],['постановка звуков','коммерческое',1182],['запуск речи','коммерческое',1017],['логопед дефектолог','коммерческое',880],['детский логопед','коммерческое',575],['логопедический центр','коммерческое',332],['логопедический массаж','коммерческое',302],['логопедический центр на чайковского','брендовое',0]];
+const mx=Math.max(...rows.map(r=>r[2]));document.getElementById('t-d').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td><span class="sub">${r[1]}</span></td><td><div class="barcell"><i style="width:${Math.max(2,Math.round(r[2]/mx*160))}px"></i><span>${fmt(r[2])}</span></div></td></tr>`).join('');
+const NAV={analytics:[['a-summary','Итог'],['a-maps','Позиции на Картах'],['a-demand','Спрос']],content:[['c-company','Компания'],['c-brandbook','Брендбук'],['c-cycle','Логика цикла'],['c-news','Новости'],['c-stories','Сторис'],['c-map','Карта тем']]};
+const sub=document.getElementById('subnav');
+function show(view,scroll){
+  if(!NAV[view])view='analytics';
+  document.querySelectorAll('.view').forEach(el=>{el.hidden=el.dataset.view!==view});
+  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.go===view?'true':'false'));
+  sub.innerHTML=NAV[view].map(([id,t])=>`<button type="button" data-to="${id}">${t}</button>`).join('');
+  if(location.hash.slice(1)!==view){try{history.replaceState(null,'','#'+view)}catch(e){}}
+  if(scroll)window.scrollTo({top:0});
+}
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]');if(g){show(g.dataset.go,true);return}
+  const t=e.target.closest('[data-to]');if(t){const el=document.getElementById(t.dataset.to);if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});sub.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===t))}
+});
+window.addEventListener('hashchange',()=>show(location.hash.slice(1),true));
+show(location.hash.slice(1),false);
+</script>
+</body>
+</html>
